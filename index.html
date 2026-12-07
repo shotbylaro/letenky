@@ -63,17 +63,23 @@ footer p{margin:0 0 4px}
         <label><span>Co tam chceš</span><select name="Co"><option>je mi to jedno</option><option>k moři</option><option>do města</option><option>do hor</option></select></label>
         <label><span>S čím poletíš</span><select name="Jak"><option>jen batoh</option><option>kabinový kufr</option><option>velký kufr</option></select></label>
       </fieldset>
+      <fieldset class="par" id="kontakt-par" aria-label="Kontakt na tebe" hidden>
+        <label><span>Jak se jmenuješ</span><input name="Jméno" placeholder="Anna" enterkeyhint="next" required></label>
+        <label><span>Kam ti mám odepsat</span><input name="Kontakt" placeholder="e-mail nebo Instagram" required></label>
+      </fieldset>
       <button id="dal">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
         <span id="napis">Dál</span>
       </button>
     </div>
-    <p id="krok" aria-live="polite">1 ze 3</p>
+    <input name="web" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px">
+    <p id="krok" aria-live="polite"></p>
     <p id="stav" role="status"></p>
     <textarea id="zprava" readonly aria-label="Tvoje zpráva" hidden></textarea>
   </form>
 
   <footer>
+    <p id="udaje" hidden>Jméno a kontakt slouží jen k odpovědi na tvoje přání. Na požádání je smažu.</p>
     <p>Pošleš přání, najdu lety a koupíš si je přímo u prodejce.</p>
     <p>Letenky ani zájezdy neprodávám. Platí cena u prodejce.</p>
   </footer>
@@ -82,6 +88,10 @@ footer p{margin:0 0 4px}
 <script>
 // Sem patří odkaz, kam mají lidi psát (např. profil na Instagramu). Prázdné = sdílecí nabídka telefonu.
 const KONTAKT = "";
+// Adresa webové aplikace z tabulka.gs (končí /exec). Prázdné = nic se neukládá.
+const TABULKA = "";
+if (TABULKA) document.getElementById("udaje").hidden = false;
+else document.getElementById("kontakt-par").remove();
 
 const formular = document.getElementById("formular");
 const pary = [...formular.querySelectorAll(".par")];
@@ -124,6 +134,21 @@ formular.addEventListener("submit", async e => {
   const stav = document.getElementById("stav");
   const pole = document.getElementById("zprava");
 
+  if (TABULKA) {
+    const tlacitko = document.getElementById("dal");
+    tlacitko.disabled = true;
+    stav.textContent = "Odesílám…";
+    try {
+      const r = await fetch(TABULKA, { method: "POST", body: new URLSearchParams(new FormData(formular)) });
+      if (!(await r.json()).ok) throw new Error("tabulka");
+      stav.textContent = "Odesláno. Ozvu se ti.";
+    } catch {
+      tlacitko.disabled = false;
+      stav.textContent = "Nepodařilo se odeslat. Zkus to znovu.";
+    }
+    return;
+  }
+
   if (!KONTAKT && navigator.share) {
     try { await navigator.share({ text }); return; }
     catch (chyba) { if (chyba.name === "AbortError") return; }
@@ -142,6 +167,7 @@ formular.addEventListener("submit", async e => {
     stav.append(" ", a);
   }
 });
+ukaz(0);
 </script>
 </body>
 </html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letenky: napiš kam a kdy</title>
+<meta name="description" content="Napiš kam, co, jak a kdy chceš letět. Najdu ti co nejlevnější letenku.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;700;800&display=swap">
+<style>
+:root{--papir:#fdfdfb;--tuzka:#232323;--modra:#1d5fd1;--cervena:#e23b26;--zluta:#ffcb1f;--zelena:#2c9c47}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papir);color:var(--tuzka);font:400 1.15rem/1.55 "Shantell Sans","Comic Sans MS",cursive;overflow-x:hidden}
+main{max-width:760px;margin:0 auto;padding:0 18px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.kresba{filter:url(#pastelka)}
+h1{font-size:clamp(2.3rem,9vw,4.2rem);line-height:1.05;font-weight:800;margin:28px 0 12px;transform:rotate(-1.5deg)}
+h2{font-size:2rem;line-height:1.15;margin:64px 0 18px;transform:rotate(1deg)}
+p{margin:0 0 16px;max-width:34em}
+.cmaranice{border:4px solid var(--tuzka);border-radius:255px 18px 225px 18px/18px 225px 18px 255px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pole{padding:14px 18px 18px;background:#fff;min-width:0}
+.pole:nth-child(odd){transform:rotate(-1deg)}
+.pole:nth-child(even){transform:rotate(1.2deg)}
+.pole svg{width:84px;height:66px;margin-bottom:4px}
+label{display:block;font-weight:800;font-size:1.6rem;color:var(--barva)}
+input,select{width:100%;font:inherit;color:inherit;background:transparent;border:0;border-bottom:3px dashed var(--tuzka);border-radius:0;padding:6px 2px}
+.siroke{grid-column:1/-1}
+button{grid-column:1/-1;justify-self:center;font:800 1.7rem "Shantell Sans",cursive;background:var(--zluta);color:var(--tuzka);padding:14px 38px;cursor:pointer;box-shadow:6px 7px 0 var(--tuzka)}
+button:active{transform:translate(5px,6px);box-shadow:1px 1px 0 var(--tuzka)}
+:focus-visible{outline:4px solid var(--modra);outline-offset:4px}
+#vysledek{margin-top:28px;padding:18px 22px;background:#fff6c9}
+#vysledek textarea{width:100%;min-height:11em;font:inherit;border:0;background:transparent;resize:vertical}
+ol{padding-left:1.4em;margin:0}
+li{margin-bottom:10px}
+li::marker{font-weight:800;font-size:1.5rem;color:var(--cervena)}
+footer{margin-top:56px;font-size:1rem}
+#letadlo{animation:houpe 3.2s ease-in-out infinite}
+@keyframes houpe{50%{transform:translateY(-14px)}}
+@media (max-width:560px){form{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#letadlo{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="pastelka" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7"/>
+    <feDisplacementMap in="SourceGraphic" scale="7"/>
+  </filter>
+</svg>
+
+<main>
+<svg class="kresba" viewBox="0 0 720 340" role="img" aria-label="Dětská kresba: usměvavé letadlo letí od domečku k ostrovu s palmou, svítí sluníčko">
+  <g stroke="#232323" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <circle cx="640" cy="66" r="40" fill="#ffcb1f"/>
+    <path d="M640 12V0M640 120v14M586 66h-16M694 66h18M602 28l-13-13M678 28l13-13M602 104l-13 13M678 104l13 13" stroke="#f0a500" stroke-width="7"/>
+    <path d="M624 74q16 16 32 0M627 55v3M653 55v3"/>
+    <path d="M60 92q-34 0-28-26t34-20q6-30 40-24t30 28q32-6 32 20t-30 22z" fill="#a9dcff"/>
+    <path d="M430 62q-26 0-20-20t28-14q10-24 36-14t18 24q26 0 20 16t-28 8z" fill="#a9dcff"/>
+    <path d="M112 232C170 120 250 90 300 150s-40 90-30 30 120-100 190-60 80 90 130 120" stroke="#e23b26" stroke-dasharray="12 14"/>
+    <g id="letadlo">
+      <path d="M318 138q0-34 60-34h80q42 4 42 30t-46 28h-96q-40-2-40-24z" fill="#fff"/>
+      <path d="M338 112l-22-46 26-4 36 44zM388 148l-30 62 30 2 46-62z" fill="#1d5fd1"/>
+      <circle cx="396" cy="128" r="9" fill="#a9dcff"/><circle cx="424" cy="128" r="9" fill="#a9dcff"/>
+      <path d="M462 124v4M482 126v4M458 142q14 14 30 2"/>
+    </g>
+    <path d="M40 320v-72h104v72z" fill="#ffcb1f"/>
+    <path d="M28 252l64-54 66 54z" fill="#e23b26"/>
+    <path d="M80 320v-40h28v40zM52 262h20v18H52zM116 262h18v18h-18z" fill="#fff"/>
+    <path d="M480 322q20-18 40 0t40 0 40 0 40 0 40 0 38 0" stroke="#1d5fd1" stroke-width="7"/>
+    <path d="M530 312q70-60 150 0z" fill="#ffcb1f"/>
+    <path d="M610 284q10-40-4-86" stroke="#8a5a2b" stroke-width="12"/>
+    <path d="M606 198q-44-26-64 12 34-10 64-12M606 198q-10-46-52-34 32 6 52 34M606 198q34-44 66-18-40-2-66 18M606 198q48-6 54 32-22-24-54-32" fill="#2c9c47"/>
+    <path d="M4 322q60-8 120 0t130-2" stroke="#2c9c47" stroke-width="9"/>
+  </g>
+</svg>
+
+<h1>Napiš mi kam. Letenku najdu já.</h1>
+<p>Stačí kam, co, jak a kdy. Projdu nabídky a pošlu ti co nejlevnější lety, které najdu.</p>
+
+<h2>Tak kam to bude?</h2>
+<form id="prani">
+  <div class="pole cmaranice" style="--barva:var(--cervena)">
+    <svg class="kresba" viewBox="0 0 84 66" aria-hidden="true" stroke="#232323" stroke-width="3" fill="none"><path d="M42 62C20 40 18 30 18 24a24 22 0 0 1 48 0c0 8-4 18-24 38z" fill="#e23b26"/><circle cx="42" cy="24" r="9" fill="#fff"/></svg>
+    <label for="kam">Kam?</label>
+    <input id="kam" name="Kam" required placeholder="Řím, nebo kamkoli k moři">
+  </div>
+  <div class="pole cmaranice" style="--barva:#1f7a35">
+    <svg class="kresba" viewBox="0 0 84 66" aria-hidden="true" stroke="#232323" stroke-width="3" stroke-linejoin="round" fill="none"><path d="M4 60L32 12l18 30 10-16 20 34z" fill="#2c9c47"/><path d="M24 26l8-14 9 15-9-4z" fill="#fff"/><circle cx="68" cy="12" r="9" fill="#ffcb1f"/></svg>
+    <label for="co">Co tam chceš?</label>
+    <select id="co" name="Co"><option>Válet se u moře</option><option>Courat po městě</option><option>Chodit po horách</option><option>Je mi to jedno</option></select>
+  </div>
+  <div class="pole cmaranice" style="--barva:var(--modra)">
+    <svg class="kresba" viewBox="0 0 84 66" aria-hidden="true" stroke="#232323" stroke-width="3" stroke-linejoin="round" fill="none"><path d="M20 62V28q0-22 22-22t22 22v34z" fill="#1d5fd1"/><path d="M28 36h28v18H28z" fill="#ffcb1f"/><path d="M34 8q8-12 16 0"/></svg>
+    <label for="jak">Jak poletíš?</label>
+    <select id="jak" name="Jak"><option>Jen s batohem</option><option>S kabinovým kufrem</option><option>S velkým kufrem</option></select>
+  </div>
+  <div class="pole cmaranice" style="--barva:#8a5f00">
+    <svg class="kresba" viewBox="0 0 84 66" aria-hidden="true" stroke="#232323" stroke-width="3" fill="none"><path d="M14 14h56v48H14z" fill="#fff"/><path d="M14 14h56v14H14z" fill="#ffcb1f"/><path d="M28 6v14M56 6v14M24 40h6M40 40h6M56 40h6M24 52h6M56 52h6"/><path d="M36 46l14 12M50 46L36 58" stroke="#e23b26" stroke-width="5"/></svg>
+    <label for="kdy">Kdy?</label>
+    <input id="kdy" name="Kdy" required placeholder="v květnu, na 4 dny">
+  </div>
+  <div class="pole cmaranice siroke" style="--barva:var(--tuzka)">
+    <label for="odkud">A odkud a za kolik?</label>
+    <input id="odkud" name="Odkud a rozpočet" placeholder="z Prahy, do 3 000 Kč tam i zpět">
+  </div>
+  <button class="cmaranice">Sepsat moje přání</button>
+</form>
+
+<div id="vysledek" class="cmaranice" hidden>
+  <p id="stav" role="status"></p>
+  <textarea id="zprava" readonly aria-label="Tvoje zpráva"></textarea>
+</div>
+
+<h2>Co se stane potom</h2>
+<ol>
+  <li>Pošleš mi svoje přání.</li>
+  <li>Hledám lety a počítám cenu i se zavazadlem.</li>
+  <li>Dostaneš odkazy a letenku si koupíš přímo u prodejce.</li>
+</ol>
+
+<footer>
+  <p>Letenky ani zájezdy neprodávám. Ceny se rychle mění a platí ta, kterou ukáže prodejce.</p>
+  <svg class="kresba" viewBox="0 0 720 40" aria-hidden="true" fill="none" stroke="#2c9c47" stroke-width="4"><path d="M0 36l14-22 8 20 12-30 10 30 16-18 8 18h70l12-24 10 22 12-28 12 30h110l10-20 10 18 14-30 10 32h120l14-24 8 22 12-30 12 32h100l12-20 10 18 12-28 10 30h40"/></svg>
+</footer>
+</main>
+
+<script>
+// Sem patří odkaz, kam mají lidi psát (např. profil na Instagramu). Prázdné = jen zkopírovat.
+const KONTAKT = "";
+
+document.getElementById("prani").addEventListener("submit", async e => {
+  e.preventDefault();
+  const text = "Ahoj, hledám letenku.\n" + [...new FormData(e.target)]
+    .filter(([, v]) => v.trim())
+    .map(([k, v]) => `${k}: ${v.trim()}`).join("\n");
+  const pole = document.getElementById("zprava");
+  const stav = document.getElementById("stav");
+  pole.value = text;
+  document.getElementById("vysledek").hidden = false;
+  try {
+    await navigator.clipboard.writeText(text);
+    stav.textContent = "Zkopírováno. Teď mi to pošli do zprávy.";
+  } catch {
+    pole.select();
+    stav.textContent = "Zkopíruj si text níž a pošli mi ho.";
+  }
+  if (KONTAKT) {
+    const a = Object.assign(document.createElement("a"), { href: KONTAKT, textContent: "Napsat mi", target: "_blank", rel: "noopener" });
+    stav.append(" ", a);
+  }
+});
+</script>
+</body>
+</html>

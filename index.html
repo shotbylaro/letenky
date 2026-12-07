@@ -11,36 +11,36 @@
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--cerna);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 main{max-width:460px;min-height:100svh;margin:0 auto;padding:24px 22px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
-svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.hlavni{width:40px;height:40px;flex:none;color:var(--cervena);fill:currentColor;stroke:none;rotate:45deg}
-h1{font-size:clamp(2rem,10vw,2.8rem);line-height:1.02;letter-spacing:-.035em;margin:14px 0 20px}
+.hlavni{width:40px;height:40px;flex:none;fill:var(--cervena);rotate:45deg}
+h1{font-size:clamp(2rem,10vw,2.8rem);line-height:1.02;letter-spacing:-.035em;margin:14px 0 24px}
 form{flex:1}
 
-/* kolonka se vysune, až je ta předchozí vyplněná */
-.krok{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .35s ease,opacity .35s ease}
-.krok.videt{grid-template-rows:1fr;visibility:visible;opacity:1}
-.krok>div{overflow:hidden;min-height:0}
-fieldset,.radek{border:0;border-top:2px solid var(--linka);margin:0;padding:12px 0 14px;min-width:0}
-.radek{display:block}
-.nazev{display:flex;align-items:center;gap:7px;float:left;width:100%;padding:0;font-size:.9rem;font-weight:700;color:var(--seda)}
-.nazev svg{width:17px;height:17px;color:var(--cervena)}
-input[type=text]{display:block;clear:both;width:100%;font:inherit;font-size:1.5rem;font-weight:700;color:var(--cerna);border:0;border-radius:0;background:transparent;padding:4px 0}
-input[type=text]:focus-visible{outline:0;box-shadow:0 3px 0 var(--cervena)}
-::placeholder{color:#a4a4ab;font-weight:500;opacity:1}
-.volby{clear:both;display:flex;flex-wrap:wrap;gap:8px;padding-top:10px}
-.volby label{position:relative;cursor:pointer}
-.volby input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.volby span{display:block;font-weight:700;border:2px solid var(--cerna);border-radius:99px;padding:9px 16px}
-.volby input:checked+span{background:var(--cerna);color:#fff}
-.volby input:focus-visible+span,:focus-visible{outline:3px solid var(--cervena);outline-offset:2px}
+#hotovo{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#hotovo button{font:inherit;font-size:.9rem;font-weight:700;color:var(--cerna);background:#f1f1f3;border:0;border-radius:99px;padding:8px 14px;cursor:pointer}
 
-button{font:inherit;font-size:1.25rem;font-weight:800;color:#fff;background:var(--cerna);border:0;border-radius:99px;padding:18px;width:100%;margin-top:6px;cursor:pointer}
-button:active{transform:scale(.97)}
+/* vyhledávací pole: vždy právě dvě kolonky */
+.hledani{border:2px solid var(--cerna);border-radius:22px;box-shadow:0 10px 30px rgb(0 0 0 / .1);overflow:hidden}
+.par{border:0;margin:0;padding:0;min-width:0;animation:vyjed .3s ease}
+.par[hidden]{display:none}
+@keyframes vyjed{from{opacity:0;translate:0 -14px}}
+.par label{display:block;padding:12px 18px 10px;cursor:text}
+.par label+label{border-top:2px solid var(--linka)}
+.par label:focus-within{box-shadow:inset 4px 0 0 var(--cervena)}
+.par span{display:block;font-size:.8rem;font-weight:700;color:var(--seda)}
+.par input,.par select{display:block;width:100%;font:inherit;font-size:1.3rem;font-weight:700;color:var(--cerna);background:transparent;border:0;border-radius:0;padding:2px 0;outline:0}
+.par select{appearance:none;cursor:pointer;background:linear-gradient(45deg,transparent 50%,var(--cerna) 50%) right 8px center/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,var(--cerna) 50%) right 1px center/7px 7px no-repeat}
+::placeholder{color:#a4a4ab;font-weight:500;opacity:1}
+#dal{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;font:inherit;font-size:1.2rem;font-weight:800;color:#fff;background:var(--cerna);border:0;padding:17px;cursor:pointer}
+#dal svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+:focus-visible{outline:3px solid var(--cervena);outline-offset:2px}
+#dal:focus-visible{outline-offset:-6px;outline-color:#fff}
+
+#krok{margin:10px 0 0;text-align:center;font-size:.85rem;color:var(--seda)}
 #stav{margin:10px 0 0;text-align:center;font-weight:700}
 #zprava{width:100%;min-height:10em;font:inherit;margin-top:10px;padding:12px;border:2px solid var(--cerna);border-radius:12px}
 footer{font-size:.8rem;color:var(--seda);text-align:center;padding-top:24px}
 footer p{margin:0 0 4px}
-@media (prefers-reduced-motion:reduce){.krok{transition:none}}
+@media (prefers-reduced-motion:reduce){.par{animation:none}}
 </style>
 </head>
 <body>
@@ -48,60 +48,29 @@ footer p{margin:0 0 4px}
   <svg class="hlavni" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
   <h1>Napiš kam.<br>Letenku najdu já.</h1>
 
-  <form id="formular" autocomplete="off">
-    <div class="krok videt"><div>
-      <label class="radek">
-        <span class="nazev">Odkud letíš?</span>
-        <input type="text" name="Odkud" placeholder="Praha" enterkeyhint="next" required>
-      </label>
-    </div></div>
-
-    <div class="krok"><div>
-      <label class="radek">
-        <span class="nazev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-7-7-12a7 7 0 0114 0c0 5-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Kam to bude?</span>
-        <input type="text" name="Kam" placeholder="Řím, nebo kamkoli" enterkeyhint="next" required>
-      </label>
-    </div></div>
-
-    <div class="krok"><div>
-      <label class="radek">
-        <span class="nazev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 2v5M16 2v5"/></svg>Kdy?</span>
-        <input type="text" name="Kdy" placeholder="v květnu, na 4 dny" enterkeyhint="next" required>
-      </label>
-    </div></div>
-
-    <div class="krok"><div>
-      <fieldset>
-        <legend class="nazev">Co tam chceš?</legend>
-        <div class="volby">
-          <label><input type="radio" name="Co" value="k moři" required><span>K moři</span></label>
-          <label><input type="radio" name="Co" value="do města"><span>Do města</span></label>
-          <label><input type="radio" name="Co" value="do hor"><span>Do hor</span></label>
-          <label><input type="radio" name="Co" value="je mi to jedno"><span>Je mi to jedno</span></label>
-        </div>
+  <form id="formular" autocomplete="off" novalidate>
+    <div id="hotovo"></div>
+    <div class="hledani">
+      <fieldset class="par" aria-label="Trasa">
+        <label><span>Odkud</span><input name="Odkud" placeholder="Praha" enterkeyhint="next" required></label>
+        <label><span>Kam</span><input name="Kam" placeholder="Řím, nebo kamkoli" enterkeyhint="next" required></label>
       </fieldset>
-    </div></div>
-
-    <div class="krok"><div>
-      <fieldset>
-        <legend class="nazev">S čím poletíš?</legend>
-        <div class="volby">
-          <label><input type="radio" name="Jak" value="jen batoh" required><span>Jen batoh</span></label>
-          <label><input type="radio" name="Jak" value="kabinový kufr"><span>Kabinový kufr</span></label>
-          <label><input type="radio" name="Jak" value="velký kufr"><span>Velký kufr</span></label>
-        </div>
+      <fieldset class="par" aria-label="Termín a rozpočet" hidden>
+        <label><span>Kdy</span><input name="Kdy" placeholder="v květnu, na 4 dny" enterkeyhint="next" required></label>
+        <label><span>Max cena (nemusíš)</span><input name="Rozpočet v Kč" placeholder="3 000 Kč" inputmode="numeric" enterkeyhint="next"></label>
       </fieldset>
-    </div></div>
-
-    <div class="krok"><div>
-      <label class="radek">
-        <span class="nazev">Kolik za to max dáš? (nemusíš)</span>
-        <input type="text" name="Rozpočet v Kč" placeholder="3 000 Kč" inputmode="numeric">
-      </label>
-      <button>Poslat přání</button>
-      <p id="stav" role="status"></p>
-      <textarea id="zprava" readonly aria-label="Tvoje zpráva" hidden></textarea>
-    </div></div>
+      <fieldset class="par" aria-label="Styl cesty a zavazadlo" hidden>
+        <label><span>Co tam chceš</span><select name="Co"><option>je mi to jedno</option><option>k moři</option><option>do města</option><option>do hor</option></select></label>
+        <label><span>S čím poletíš</span><select name="Jak"><option>jen batoh</option><option>kabinový kufr</option><option>velký kufr</option></select></label>
+      </fieldset>
+      <button id="dal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+        <span id="napis">Dál</span>
+      </button>
+    </div>
+    <p id="krok" aria-live="polite">1 ze 3</p>
+    <p id="stav" role="status"></p>
+    <textarea id="zprava" readonly aria-label="Tvoje zpráva" hidden></textarea>
   </form>
 
   <footer>
@@ -115,33 +84,40 @@ footer p{margin:0 0 4px}
 const KONTAKT = "";
 
 const formular = document.getElementById("formular");
-const kroky = [...formular.querySelectorAll(".krok")];
+const pary = [...formular.querySelectorAll(".par")];
+let aktualni = 0;
 
-function odkryj(i) {
-  const krok = kroky[i];
-  if (!krok || krok.classList.contains("videt")) return;
-  krok.classList.add("videt");
-  setTimeout(() => krok.scrollIntoView({ block: "nearest", behavior: "smooth" }), 380);
+const hodnoty = par => [...par.querySelectorAll("input,select")].map(p => p.value.trim()).filter(Boolean);
+
+function ukaz(i) {
+  aktualni = i;
+  pary.forEach((par, j) => par.hidden = j !== i);
+  document.getElementById("krok").textContent = `${i + 1} ze ${pary.length}`;
+  document.getElementById("napis").textContent = i === pary.length - 1 ? "Poslat přání" : "Dál";
+  // vyplněné dvojice zůstanou nahoře, klepnutím se dají opravit
+  document.getElementById("hotovo").replaceChildren(...pary.slice(0, i).map((par, j) => {
+    const b = Object.assign(document.createElement("button"), { type: "button", textContent: hodnoty(par).join(j ? ", " : " – "), title: "Upravit" });
+    b.onclick = () => ukaz(j);
+    return b;
+  }));
 }
-const dalsi = pole => odkryj(kroky.indexOf(pole.closest(".krok")) + 1);
 
-let cekani;
-formular.addEventListener("input", e => {
-  clearTimeout(cekani);
-  // krátká pauza v psaní = "dopsáno"
-  if (e.target.type === "text" && e.target.value.trim().length >= 3) cekani = setTimeout(dalsi, 900, e.target);
-});
-formular.addEventListener("change", e => { if (e.target.value.trim()) dalsi(e.target); });
-formular.addEventListener("keydown", e => {
-  if (e.key !== "Enter" || e.target.type !== "text" || e.target.name === "Rozpočet v Kč") return;
-  e.preventDefault();
-  if (!e.target.value.trim()) return;
-  dalsi(e.target);
-  kroky[kroky.indexOf(e.target.closest(".krok")) + 1].querySelector("input").focus({ preventScroll: true });
-});
+function zkontroluj(par) {
+  for (const pole of par.querySelectorAll("input,select")) {
+    pole.value = pole.value.trim();
+    if (!pole.reportValidity()) return false;
+  }
+  return true;
+}
 
 formular.addEventListener("submit", async e => {
   e.preventDefault();
+  if (!zkontroluj(pary[aktualni])) return;
+  if (aktualni < pary.length - 1) {
+    ukaz(aktualni + 1);
+    pary[aktualni].querySelector("input,select").focus();
+    return;
+  }
   const text = "Ahoj, hledám letenku.\n" + [...new FormData(formular)]
     .filter(([, v]) => v.trim())
     .map(([k, v]) => `${k}: ${v.trim()}`).join("\n");

@@ -10,7 +10,7 @@
 :root{--cerna:#0b0b0b;--cervena:#e4002b;--seda:#66666b}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--cerna);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-main{max-width:460px;min-height:100svh;margin:0 auto;padding:20px 22px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
+main{max-width:460px;min-height:100svh;margin:0 auto;padding:20px 22px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
 h1{font-size:clamp(2rem,10vw,2.8rem);line-height:1.02;letter-spacing:-.035em;margin:0}
 form{display:flex;flex-direction:column;gap:20px;flex:1;justify-content:center}
 .veta{font-size:1.4rem;font-weight:700;line-height:2.15;margin:0}
@@ -23,27 +23,48 @@ button:active{transform:scale(.97)}
 #stav{margin:0;text-align:center;font-weight:700;min-height:1.45em}
 #zprava{width:100%;min-height:10em;font:inherit;padding:12px;border:2px solid var(--cerna);border-radius:12px}
 footer{font-size:.8rem;color:var(--seda);text-align:center}
-footer p{margin:0 0 4px}
+footer p{margin:0}
+svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ik{width:1.05em;height:1.05em;vertical-align:-.15em;margin-right:5px}
+.spolu{white-space:nowrap}
+.hlavni{width:44px;height:44px;flex:none;color:var(--cervena);fill:currentColor;stroke:none;rotate:45deg}
+.kroky{display:flex;justify-content:space-between;align-items:center;list-style:none;margin:0 0 10px;padding:0 12px;color:var(--cerna);font-weight:700}
+.kroky li{display:flex;flex-direction:column;align-items:center;gap:4px}
+.kroky svg{width:32px;height:32px}
+.kroky .dal{color:var(--seda)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="letadlo" viewBox="0 0 24 24"><path d="M21 3L3 11l7 3 3 7z"/><path d="M10 14L21 3"/></symbol>
+  <symbol id="tryskac" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></symbol>
+  <symbol id="domek" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6"/></symbol>
+  <symbol id="misto" viewBox="0 0 24 24"><path d="M12 22s-7-7-7-12a7 7 0 0114 0c0 5-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="kalendar" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 2v5M16 2v5"/></symbol>
+  <symbol id="slunce" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></symbol>
+  <symbol id="kufr" viewBox="0 0 24 24"><path d="M4 7h16v14H4zM9 7V3h6v4M8 11v6M16 11v6"/></symbol>
+  <symbol id="penize" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9c-1-2-6-2-6 .5s6 2 6 5-5 3-6 1M12 6v1.5M12 16.5V18"/></symbol>
+  <symbol id="lupa" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></symbol>
+  <symbol id="listek" viewBox="0 0 24 24"><path d="M3 6h18v4a2 2 0 000 4v4H3v-4a2 2 0 000-4zM15 6v12"/></symbol>
+</svg>
 <main>
-  <h1>Napiš kam.<br>Letenku najdu já. <span aria-hidden="true">✈️</span></h1>
+  <svg class="hlavni" aria-hidden="true"><use href="#tryskac"/></svg>
+  <h1>Napiš kam.<br>Letenku najdu já.</h1>
 
   <form id="formular">
     <p class="veta">
       Letím z
-      <input name="Odkud" aria-label="Odkud" placeholder="Prahy" size="6">
+      <span class="spolu"><svg class="ik" aria-hidden="true"><use href="#domek"/></svg><input name="Odkud" aria-label="Odkud" placeholder="Prahy" size="6"></span>
       směr
-      <input name="Kam" aria-label="Kam" placeholder="kamkoli" size="8" required>.
+      <span class="spolu"><svg class="ik" aria-hidden="true"><use href="#misto"/></svg><input name="Kam" aria-label="Kam" placeholder="kamkoli" size="8" required>.</span>
       Kdy?
-      <input name="Kdy" aria-label="Kdy" placeholder="v květnu" size="8" required>.
+      <span class="spolu"><svg class="ik" aria-hidden="true"><use href="#kalendar"/></svg><input name="Kdy" aria-label="Kdy" placeholder="v květnu" size="8" required>.</span>
       Chci
-      <select name="Co" aria-label="Co tam chceš"><option>k moři</option><option>do města</option><option>do hor</option><option>cokoli</option></select>
+      <span class="spolu"><svg class="ik" aria-hidden="true"><use href="#slunce"/></svg><select name="Co" aria-label="Co tam chceš"><option>k moři</option><option>do města</option><option>do hor</option><option>cokoli</option></select></span>
       a beru si
-      <select name="Jak" aria-label="Zavazadlo"><option>jen batoh</option><option>kabinový kufr</option><option>velký kufr</option></select>.
+      <span class="spolu"><svg class="ik" aria-hidden="true"><use href="#kufr"/></svg><select name="Jak" aria-label="Zavazadlo"><option>jen batoh</option><option>kabinový kufr</option><option>velký kufr</option></select>.</span>
       Dám max
-      <input name="Rozpočet v Kč" aria-label="Rozpočet v korunách" placeholder="3 000" inputmode="numeric" size="5">
+      <span class="spolu"><svg class="ik" aria-hidden="true"><use href="#penize"/></svg><input name="Rozpočet v Kč" aria-label="Rozpočet v korunách" placeholder="3 000" inputmode="numeric" size="5"></span>
       Kč.
     </p>
     <button>Poslat přání</button>
@@ -52,7 +73,13 @@ footer p{margin:0 0 4px}
   </form>
 
   <footer>
-    <p>Pošleš přání, najdu lety a koupíš si je přímo u prodejce.</p>
+    <ol class="kroky">
+      <li><svg class="" aria-hidden="true"><use href="#letadlo"/></svg>Pošleš</li>
+      <li class="dal" aria-hidden="true">→</li>
+      <li><svg class="" aria-hidden="true"><use href="#lupa"/></svg>Najdu</li>
+      <li class="dal" aria-hidden="true">→</li>
+      <li><svg class="" aria-hidden="true"><use href="#listek"/></svg>Koupíš si</li>
+    </ol>
     <p>Letenky ani zájezdy neprodávám. Platí cena u prodejce.</p>
   </footer>
 </main>

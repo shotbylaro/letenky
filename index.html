@@ -5,189 +5,154 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Letenky: napiš kam a kdy</title>
 <meta name="description" content="Napiš kam, co, jak a kdy chceš letět. Najdu ti co nejlevnější letenku.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght,BNCE,INFM@300..800,-100..100,0..100&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;600&display=swap">
 <style>
-:root{
-  --papir:#fcfbf6;--tuha:#1b1a22;--nebe:#2b4bd6;--rajce:#ff5b37;--slunce:#ffc72e;--trava:#1f9e74;--zvykacka:#ffa8c8;
-  /* tři rukou tažené obdélníky: konce se přetahují a neschází se */
-  --obrys1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' preserveAspectRatio='none'%3E%3Cpath d='M14 11C90 3 190 14 289 7C294 66 284 132 292 190C200 197 96 184 9 194C14 138 3 70 10 4M6 14C40 9 62 10 84 8' fill='none' stroke='%231b1a22' stroke-width='3.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
-  --obrys2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' preserveAspectRatio='none'%3E%3Cpath d='M7 16C100 12 180 2 293 10C286 80 297 130 288 188C210 183 90 198 13 187C6 130 16 80 11 6M292 4C294 30 289 48 291 66' fill='none' stroke='%231b1a22' stroke-width='3.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
-  --skvrna:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' preserveAspectRatio='none'%3E%3Cpath d='M18 22Q80 2 160 12T282 18Q298 90 280 178Q210 198 130 186T16 180Q2 110 18 22Z' fill='COLOR'/%3E%3C/svg%3E");
-}
+:root{--cervena:#e4002b;--zluta:#ffc800;--zelena:#007f5f;--modra:#0c355b;--ruzova:#ff8fb8;--cerna:#0b0b0b;--bila:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--papir);color:var(--tuha);font:400 1.15rem/1.55 "Shantell Sans","Comic Sans MS",cursive;font-variation-settings:"INFM" 60;overflow-x:hidden}
-.obal{max-width:860px;margin:0 auto;padding:0 22px}
-svg{display:block;width:100%;height:auto;overflow:visible}
-h1,h2,label,button{font-variation-settings:"INFM" 100,"BNCE" 55;font-weight:800}
-h1{font-size:clamp(2rem,8.4vw,4.8rem);line-height:1;margin:0 0 18px}
-h2{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:0 0 28px}
-p{margin:0;max-width:32em}
-header{background:var(--nebe);color:#fff;padding-top:44px}
-header p{font-size:1.3rem}
-.kopec{margin-top:-6px}
-.okraj{margin-top:-2px;height:34px}
-section{margin-top:56px}
-.linky{filter:url(#linka)}
-.vosk{filter:url(#vosk)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cervena);color:var(--bila);font:400 1.15rem/1.45 Rubik,Arial,sans-serif;overflow-x:hidden}
+h1,h2,label,.velke,button,.tlacitko,nav a{font-family:"Lilita One",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95}
+h1{font-size:clamp(2.4rem,6.4vw,6rem);margin:0 0 22px}
+h2{font-size:clamp(2.6rem,8vw,6rem);margin:0;padding:44px 5vw 30px}
+p{margin:0}
+svg{display:block}
+:focus-visible{outline:5px solid var(--bila);outline-offset:-9px;box-shadow:0 0 0 4px var(--cerna)}
 
-form{display:grid;grid-template-columns:1fr 1fr;gap:34px 30px}
-.pole{position:relative;isolation:isolate;padding:22px 26px 28px;min-width:0}
-.pole::before,.pole::after{content:"";position:absolute;inset:0;background:var(--obrys1) center/100% 100% no-repeat;z-index:-1;pointer-events:none}
-.pole::before{background-image:var(--vypln);transform:translate(9px,8px) rotate(-1.4deg)}
-.pole:nth-child(even)::after{background-image:var(--obrys2)}
-.pole:nth-child(even)::before{transform:translate(-8px,7px) rotate(1.6deg)}
-.pole:nth-child(odd){rotate:-.8deg}
-.pole:nth-child(even){rotate:.9deg}
-.pole svg{width:100px;height:78px;margin-bottom:6px}
-label{display:block;font-size:1.75rem;line-height:1.2}
-input,select{width:100%;font:inherit;color:var(--tuha);background:#fff;border:3px solid var(--tuha);border-radius:14px 5px 16px 6px/6px 15px 5px 14px;padding:10px 12px;margin-top:10px}
-::placeholder{color:#66646e}
-.siroke{grid-column:1/-1}
-@media (min-width:641px){.pole.siroke{padding-inline:48px}}
-button{grid-column:1/-1;justify-self:center;position:relative;isolation:isolate;font:800 1.9rem "Shantell Sans",cursive;color:var(--tuha);background:none;border:0;padding:24px 52px;cursor:pointer}
-button::before,button::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--obrys2) center/100% 100% no-repeat}
-button::before{background-image:var(--vypln);transform:translate(7px,8px) rotate(1.5deg);transition:transform .12s}
-button:hover::before{transform:translate(2px,2px) rotate(-1deg)}
-button:active{translate:3px 4px}
-:focus-visible{outline:4px dashed var(--nebe);outline-offset:6px}
-#vysledek{margin-top:40px}
-#vysledek textarea{width:100%;min-height:11em;font:inherit;border:0;background:transparent;resize:vertical}
+.lista{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 5vw;border-bottom:5px solid var(--cerna)}
+.znacka{font:400 2rem/1 "Lilita One",Impact,sans-serif;background:var(--bila);color:var(--cervena);padding:14px 20px 22px;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+nav{display:flex;gap:26px;font-size:1.25rem}
+nav a{color:var(--bila);text-decoration:none}
+nav a:hover{text-decoration:underline;text-decoration-thickness:4px}
 
-ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-li{text-align:center}
-li svg{width:150px;height:120px;margin:0 auto 10px}
-footer.obal{margin-top:72px}
-footer p{font-size:1rem;margin-bottom:18px}
+.hero{display:grid;grid-template-columns:1fr 1fr;border-bottom:5px solid var(--cerna)}
+.hero>div{padding:60px 2vw 60px 5vw;align-self:center;min-width:0}
+.hero p{font-size:1.3rem;max-width:24em}
+.tlacitko{display:inline-flex;align-items:center;gap:22px;margin-top:30px;color:var(--bila);background:var(--modra);padding:20px 26px;font-size:1.6rem;text-decoration:none;border:4px solid var(--cerna);box-shadow:8px 8px 0 var(--cerna)}
+.tlacitko:hover{translate:4px 4px;box-shadow:4px 4px 0 var(--cerna)}
+.obraz{width:100%;height:100%;min-height:420px;background:var(--zluta);clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
 
-#letadlo{animation:leti 4s ease-in-out infinite}
-@keyframes leti{50%{transform:translate(10px,-16px) rotate(-3deg)}}
-@media (max-width:640px){form,ol{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){#letadlo{animation:none}button::before{transition:none}}
+.drobne{background:var(--cerna);padding:12px 5vw;font-size:.9rem}
+
+.prani{background:var(--zelena)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--cerna);border-block:5px solid var(--cerna)}
+.pole{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:30px 5vw 36px;min-width:0;color:var(--cerna);background:var(--zluta)}
+.pole:nth-child(2){background:var(--ruzova)}
+.pole:nth-child(3){background:var(--bila)}
+.pole:nth-child(4){background:var(--cervena);color:var(--bila)}
+label{font-size:clamp(3rem,7vw,6rem)}
+input,select{width:100%;font:600 1.25rem Rubik,Arial,sans-serif;color:var(--cerna);background-color:var(--bila);border:4px solid var(--cerna);border-radius:0;padding:16px}
+select{appearance:none;padding-right:52px;background-image:linear-gradient(45deg,transparent 50%,var(--cerna) 50%),linear-gradient(-45deg,transparent 50%,var(--cerna) 50%);background-position:right 28px center,right 18px center;background-size:10px 10px;background-repeat:no-repeat}
+::placeholder{color:#5c5c5c;font-weight:400}
+.pole.siroke{grid-column:1/-1;background:var(--zluta);color:var(--cerna)}
+.siroke label{font-size:clamp(2.2rem,5vw,4rem)}
+button{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--modra);color:var(--bila);border:0;padding:34px 5vw;font-size:clamp(2.2rem,6vw,4.6rem);text-align:left;cursor:pointer}
+button:hover{background:var(--cerna)}
+
+#vysledek{background:var(--bila);color:var(--cerna);padding:30px 5vw;border-bottom:5px solid var(--cerna)}
+#stav{font:400 1.8rem/1.15 "Lilita One",Impact,sans-serif;margin-bottom:16px}
+#zprava{width:100%;min-height:11em;font:inherit;color:var(--cerna);border:4px solid var(--cerna);padding:16px;resize:vertical}
+
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:var(--cerna);border-block:5px solid var(--cerna)}
+li{background:var(--cervena);padding:24px 3vw 40px 5vw}
+li .velke{display:block;font-size:clamp(6rem,14vw,12rem);color:var(--zluta)}
+li p{font-size:1.3rem;font-weight:600}
+
+footer{overflow:hidden}
+footer .velke{font-size:22vw;line-height:.8;text-align:center;padding:5vw 0 2vw;white-space:nowrap}
+
+@media (max-width:760px){
+  .hero,form,ol{grid-template-columns:1fr}
+  .obraz{min-height:0;height:300px;clip-path:polygon(0 10%,100% 0,100% 100%,0 100%)}
+  .hero>div{padding:40px 5vw}
+}
+@media (max-width:420px){nav a:last-child{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="linka" x="-10%" y="-10%" width="120%" height="120%">
-    <feTurbulence id="sum" type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="3"/>
-    <feDisplacementMap in="SourceGraphic" scale="6"/>
-  </filter>
-  <filter id="vosk" x="-10%" y="-10%" width="120%" height="120%">
-    <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2"/>
-    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.2"/>
-    <feComposite in="SourceGraphic" operator="in"/>
-  </filter>
-</svg>
-
-<header>
-  <div class="obal">
-    <h1>Napiš mi kam.<br>Letenku najdu já.</h1>
-    <p>Stačí kam, co, jak a kdy. Projdu nabídky a pošlu ti co nejlevnější lety, které najdu.</p>
-    <svg class="linky" viewBox="0 0 800 340" role="img" aria-label="Kresba: usměvavé letadlo letí od domečku k palmě, svítí sluníčko">
-      <g stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <!-- barva schválně neleží přesně pod obrysem -->
-        <g class="vosk">
-          <circle cx="709" cy="66" r="44" fill="#ffc72e"/>
-          <path d="M70 96q-30-4-20-30t34-18q12-34 46-22t26 32q34-4 28 22t-34 20z" fill="#fff"/>
-          <path d="M262 150q4-42 74-38l92-4q52 8 46 40t-62 34l-108 2q-46-6-42-34z" fill="#fff"/>
-          <path d="M296 120l-30-56 38-2 40 54zM358 174l-36 66 40-4 54-64z" fill="#ff5b37"/>
-          <path d="M70 300l-2-70 104 6-4 66z" fill="#ffa8c8"/>
-          <path d="M56 232l66-60 66 66z" fill="#ff5b37"/>
-        </g>
-        <g stroke="#1b1a22" stroke-width="4">
-          <path d="M704 24c28-2 46 20 44 44s-22 42-46 38-40-22-38-44 18-38 48-36"/>
-          <path d="M688 78q18 18 36-2M690 54l1 7M720 52l1 7"/>
-          <g id="letadlo">
-            <path d="M256 144q6-40 68-40l90-2q58 4 54 38t-62 38l-98 2q-54-2-52-36M258 138q-4 6-2 16"/>
-            <path d="M292 108l-32-54 36-4 42 52M350 178l-34 62 38-2 52-62"/>
-            <circle cx="338" cy="134" r="11" fill="#a9dcff"/><circle cx="372" cy="132" r="10" fill="#a9dcff"/>
-            <path d="M420 128l1 8M444 127l1 8M414 150q18 18 38-1"/>
-            <circle cx="402" cy="152" r="7" fill="#ffa8c8" stroke="none"/><circle cx="462" cy="148" r="7" fill="#ffa8c8" stroke="none"/>
-          </g>
-          <path d="M66 304l-2-74 106 4-3 72M52 236l68-64 70 64-142 1"/>
-          <path d="M104 302l1-42 28 2-1 40M78 250h18v18H78zM142 250l17 1-1 17-17-1zM150 194l1-26 16 1v40"/>
-        </g>
-        <path d="M168 168C190 60 260 40 250 100M488 150c60-6 96 20 80 50s-54 6-30-20 100-10 122 52" stroke="#fff" stroke-width="5" stroke-dasharray="3 17"/>
-        <path d="M660 300q18-62-2-116" stroke="#1b1a22" stroke-width="15"/>
-        <path d="M660 300q18-62-2-116" stroke="#b8763d" stroke-width="8"/>
-        <path d="M656 184q-52-30-76 14 40-14 76-14M656 184q-14-54-62-36 40 4 62 36M656 184q34-54 80-24-48-4-80 24M656 184q56-12 66 34-28-30-66-34" fill="#1f9e74" stroke="#1b1a22" stroke-width="4"/>
-      </g>
-    </svg>
-  </div>
-  <svg class="kopec" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 52Q150 4 330 42T700 40T1010 30T1200 36V90H0Z" fill="#1f9e74"/>
-    <path d="M0 50Q160 8 330 40T700 44T1010 26T1200 40" fill="none" stroke="#1b1a22" stroke-width="4" vector-effect="non-scaling-stroke"/>
-  </svg>
+<header class="lista">
+  <span class="znacka">LETENKY</span>
+  <nav aria-label="Hlavní">
+    <a href="#prani">Napsat přání</a>
+    <a href="#potom">Jak to funguje</a>
+  </nav>
 </header>
-<svg class="okraj" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M0 0H1200V14Q1050 34 880 18T560 24T250 14T0 26Z" fill="#1f9e74"/>
-</svg>
 
-<main class="obal">
-<section aria-labelledby="nadpis-formular">
+<main>
+<section class="hero">
+  <div>
+    <h1>Napiš kam. Letenku najdu já.</h1>
+    <p>Stačí kam, co, jak a kdy. Projdu nabídky a pošlu ti co nejlevnější lety, které najdu.</p>
+    <a class="tlacitko" href="#prani">Chci letět <span aria-hidden="true">›</span></a>
+  </div>
+  <svg class="obraz" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Obří letenka na žlutém pozadí s paprsky a palmami">
+    <path fill="#ffdd55" d="M300 260L220-200H380zM300 260L620-140 740 0zM300 260L800 200V340zM300 260L720 560 590 700zM300 260L370 720H230zM300 260L10 700-130 560zM300 260L-200 340V200zM300 260L-140 0-20-140z"/>
+    <path fill="#e4002b" d="M0 520V450Q150 400 300 450T600 440V520zM70 470l14-150h16l4 150zM88 322q-60-40-84 24 40-26 84-24zM88 322q-30-66-86-34 52 0 86 34zM90 322q30-66 88-36-54 2-88 36zM90 322q62-30 82 30-34-34-82-30zM520 466l-6-110h14l14 110zM520 358q-46-30-66 18 30-18 66-18zM520 358q-18-52-66-30 40 2 66 30zM522 358q26-50 70-28-44 2-70 28zM522 358q48-22 62 26-26-28-62-26z"/>
+    <g transform="rotate(-9 300 250)" stroke="#0b0b0b" stroke-width="8">
+      <path d="M164 126h310v270H164z" fill="#0b0b0b"/>
+      <path d="M150 112h310v270H150z" fill="#fff"/>
+      <path d="M150 112h310v70H150z" fill="#0c355b"/>
+      <path d="M370 182v200" stroke-dasharray="14 12" fill="none"/>
+      <g stroke="none" font-family="'Lilita One',Impact,sans-serif">
+        <text x="172" y="163" font-size="42" fill="#fff">LETENKA</text>
+        <text x="172" y="262" font-size="68" fill="#0b0b0b">DOMA</text>
+        <text x="172" y="350" font-size="68" fill="#e4002b">PRYČ</text>
+        <path fill="#0b0b0b" d="M384 205h8v150h-8zm14 0h4v150h-4zm10 0h12v150h-12zm18 0h4v150h-4zm9 0h8v150h-8z"/>
+        <path fill="#ffc800" d="M396 130l50 18-50 18 10-18z"/>
+      </g>
+    </g>
+  </svg>
+</section>
+<p class="drobne">Letenky ani zájezdy neprodávám. Ceny se rychle mění a platí ta, kterou ukáže prodejce.</p>
+
+<section class="prani" id="prani" aria-labelledby="nadpis-formular">
   <h2 id="nadpis-formular">Tak kam to bude?</h2>
-  <form id="prani">
-    <div class="pole" style="--vypln:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' preserveAspectRatio='none'%3E%3Cpath d='M18 22Q80 2 160 12T282 18Q298 90 280 178Q210 198 130 186T16 180Q2 110 18 22Z' fill='%23ffa8c8'/%3E%3C/svg%3E&quot;)">
-      <svg class="linky" viewBox="0 0 100 78" aria-hidden="true" stroke="#1b1a22" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path class="vosk" d="M52 70C30 48 24 36 26 26a24 22 0 0 1 48 2c0 12-8 24-22 42z" fill="#ff5b37" stroke="none"/><path d="M48 72C26 50 20 36 22 26C26-2 72 0 72 28C72 42 62 54 48 72"/><circle cx="47" cy="27" r="9" fill="#fff"/><path d="M20 74l54-2"/></svg>
+  <form id="formular">
+    <div class="pole">
       <label for="kam">Kam?</label>
       <input id="kam" name="Kam" required placeholder="Řím, nebo kamkoli k moři">
     </div>
-    <div class="pole" style="--vypln:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' preserveAspectRatio='none'%3E%3Cpath d='M22 14Q110 24 190 8T284 30Q272 100 288 176Q190 184 120 196T14 172Q28 90 22 14Z' fill='%23ffc72e'/%3E%3C/svg%3E&quot;)">
-      <svg class="linky" viewBox="0 0 100 78" aria-hidden="true" stroke="#1b1a22" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path class="vosk" d="M12 68l30-48 18 28 10-14 22 36z" fill="#1f9e74" stroke="none"/><path d="M6 70L36 18l20 32 10-16 24 36-86 1"/><path d="M27 34l9-16 11 17-7-4-5 6z" fill="#fff"/><circle cx="80" cy="16" r="10" fill="#ff5b37"/></svg>
-      <label for="co">Co tam chceš?</label>
+    <div class="pole">
+      <label for="co">Co?</label>
       <select id="co" name="Co"><option>Válet se u moře</option><option>Courat po městě</option><option>Chodit po horách</option><option>Je mi to jedno</option></select>
     </div>
-    <div class="pole" style="--vypln:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' preserveAspectRatio='none'%3E%3Cpath d='M14 26Q90 8 170 18T286 12Q296 110 278 184Q200 172 110 190T20 186Q6 100 14 26Z' fill='%239fd8ff'/%3E%3C/svg%3E&quot;)">
-      <svg class="linky" viewBox="0 0 100 78" aria-hidden="true" stroke="#1b1a22" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path class="vosk" d="M30 74l-2-40q4-24 26-22t24 26l-2 38z" fill="#2b4bd6" stroke="none"/><path d="M26 72L25 34C28 2 72 0 74 36L73 73L24 71"/><path d="M34 44l32 2-1 22-31-2z" fill="#ffc72e"/><path d="M40 12q8-16 20 0M39 54l20 1"/></svg>
-      <label for="jak">Jak poletíš?</label>
+    <div class="pole">
+      <label for="jak">Jak?</label>
       <select id="jak" name="Jak"><option>Jen s batohem</option><option>S kabinovým kufrem</option><option>S velkým kufrem</option></select>
     </div>
-    <div class="pole" style="--vypln:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' preserveAspectRatio='none'%3E%3Cpath d='M20 18Q100 6 180 20T280 14Q290 80 284 180Q200 194 140 180T18 188Q10 100 20 18Z' fill='%238fe0c0'/%3E%3C/svg%3E&quot;)">
-      <svg class="linky" viewBox="0 0 100 78" aria-hidden="true" stroke="#1b1a22" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path class="vosk" d="M20 20l66-2v18l-66 4z" fill="#ff5b37" stroke="none"/><path d="M16 16l66 2-2 56-64-2 1-58M16 32l65 2M30 6l1 18M66 7l-1 18"/><path d="M26 46h7M44 46h7M62 47h7M26 60h7M62 61h7"/><path d="M42 54l14 13M57 53L43 68" stroke="#ff5b37" stroke-width="5"/></svg>
+    <div class="pole">
       <label for="kdy">Kdy?</label>
       <input id="kdy" name="Kdy" required placeholder="v květnu, na 4 dny">
     </div>
-    <div class="pole siroke" style="--vypln:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' preserveAspectRatio='none'%3E%3Cpath d='M10 24Q90 10 170 22T290 18Q296 100 288 176Q200 190 120 178T12 184Q4 100 10 24Z' fill='%23ffc72e'/%3E%3C/svg%3E&quot;)">
-      <label for="odkud">A odkud a za kolik?</label>
+    <div class="pole siroke">
+      <label for="odkud">Odkud a za kolik?</label>
       <input id="odkud" name="Odkud a rozpočet" placeholder="z Prahy, do 3 000 Kč">
     </div>
-    <button style="--vypln:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' preserveAspectRatio='none'%3E%3Cpath d='M16 20Q90 4 170 16T286 22Q298 100 282 180Q200 196 130 184T14 178Q4 100 16 20Z' fill='%23ff5b37'/%3E%3C/svg%3E&quot;)">Sepsat moje přání</button>
+    <button>Sepsat moje přání <span aria-hidden="true">›</span></button>
   </form>
-
-  <div id="vysledek" class="pole" hidden style="--vypln:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' preserveAspectRatio='none'%3E%3Cpath d='M16 20Q90 4 170 16T286 22Q298 100 282 180Q200 196 130 184T14 178Q4 100 16 20Z' fill='%23ffe9a3'/%3E%3C/svg%3E&quot;)">
+  <div id="vysledek" hidden>
     <p id="stav" role="status"></p>
     <textarea id="zprava" readonly aria-label="Tvoje zpráva"></textarea>
   </div>
 </section>
 
-<section aria-labelledby="nadpis-potom">
+<section id="potom" aria-labelledby="nadpis-potom">
   <h2 id="nadpis-potom">Co se stane potom</h2>
   <ol>
-    <li>
-      <svg class="linky" viewBox="0 0 150 120" aria-hidden="true" stroke="#1b1a22" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path class="vosk" d="M30 36l104-4-4 70-98 4z" fill="#ffc72e" stroke="none"/><path d="M22 30l106 2-3 68-103-2 1-72M24 33l52 40 50-38"/><path d="M2 52h12M0 68h14M4 84h10"/></svg>
-      Pošleš mi svoje přání.
-    </li>
-    <li>
-      <svg class="linky" viewBox="0 0 150 120" aria-hidden="true" stroke="#1b1a22" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle class="vosk" cx="70" cy="52" r="38" fill="#9fd8ff" stroke="none"/><path d="M64 12c28-2 44 20 42 42S84 92 60 88 22 68 24 46 40 12 70 14M92 80l34 32M100 76l34 30-8 6"/><path d="M46 40q8-14 22-14"/></svg>
-      Hledám lety a počítám cenu i se zavazadlem.
-    </li>
-    <li>
-      <svg class="linky" viewBox="0 0 150 120" aria-hidden="true" stroke="#1b1a22" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path class="vosk" d="M22 36l118-10 4 62-114 12z" fill="#ffa8c8" stroke="none"/><path d="M14 34L132 26l2 20q-14 4 0 22l2 20-118 8-2-22q16-8-1-20L14 34"/><path d="M96 30v8M97 48v8M98 66v8M99 84v6M34 52l42-3M36 70l30-2"/></svg>
-      Dostaneš odkazy a letenku si koupíš přímo u prodejce.
-    </li>
+    <li><span class="velke" aria-hidden="true">1</span><p>Pošleš mi svoje přání.</p></li>
+    <li><span class="velke" aria-hidden="true">2</span><p>Hledám lety a počítám cenu i se zavazadlem.</p></li>
+    <li><span class="velke" aria-hidden="true">3</span><p>Dostaneš odkazy a letenku si koupíš přímo u prodejce.</p></li>
   </ol>
 </section>
 </main>
 
-<footer class="obal">
-  <p>Letenky ani zájezdy neprodávám. Ceny se rychle mění a platí ta, kterou ukáže prodejce.</p>
-  <svg class="linky" viewBox="0 0 800 46" aria-hidden="true" fill="none" stroke="#1f9e74" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0 42l14-24 8 22 12-32 10 32 16-18 8 18h90l12-26 10 24 12-30 12 32h130l10-22 10 20 14-32 10 34h150l14-26 8 24 12-32 12 34h110l12-22 10 20 12-30 10 32h40"/></svg>
-</footer>
+<footer aria-hidden="true"><div class="velke">LETENKY</div></footer>
 
 <script>
 // Sem patří odkaz, kam mají lidi psát (např. profil na Instagramu). Prázdné = jen zkopírovat.
 const KONTAKT = "";
 
-document.getElementById("prani").addEventListener("submit", async e => {
+document.getElementById("formular").addEventListener("submit", async e => {
   e.preventDefault();
   const text = "Ahoj, hledám letenku.\n" + [...new FormData(e.target)]
     .filter(([, v]) => v.trim())
@@ -208,13 +173,6 @@ document.getElementById("prani").addEventListener("submit", async e => {
     stav.append(" ", a);
   }
 });
-
-// "chvění" linek jako v kreslené animaci
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const sum = document.getElementById("sum");
-  let i = 0;
-  setInterval(() => sum.setAttribute("seed", [3, 8, 15][++i % 3]), 280);
-}
 </script>
 </body>
 </html>
